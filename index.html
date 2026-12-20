@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6557d9">
+<title>StudyCircle — Learn smarter</title>
+<style>
+:root{--ink:#202044;--muted:#74738d;--purple:#6557d9;--pink:#ff729e;--yellow:#ffd66b;--mint:#75d9bf;--bg:#f7f6ff;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px max(5vw,20px);background:#fff;border-bottom:1px solid #ecebfa;position:sticky;top:0;z-index:5}
+.logo{font-weight:900;font-size:1.35rem;letter-spacing:-1px}.logo span{color:var(--purple)}.tag{font-size:.75rem;color:var(--muted);background:#f0efff;padding:7px 11px;border-radius:20px;font-weight:700}
+main{max-width:1050px;margin:auto;padding:28px 20px 60px}.hero{background:linear-gradient(125deg,#6557d9,#9279ef 58%,#f27da9);color:#fff;padding:30px;border-radius:25px;position:relative;overflow:hidden;box-shadow:0 12px 30px #7664d52b}
+.hero:after{content:"✦";position:absolute;font-size:170px;right:25px;top:-30px;color:#ffffff20}.eyebrow{text-transform:uppercase;letter-spacing:1.6px;font-size:.72rem;font-weight:800;opacity:.85}.hero h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.05;margin:12px 0}.hero p{max-width:560px;color:#f3efff;line-height:1.6;margin:0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 14px}.section-head h2{margin:0;font-size:1.25rem}.section-head small{color:var(--muted)}
+.classes{display:flex;gap:10px;flex-wrap:wrap}.pill{border:0;border-radius:14px;padding:11px 17px;font-weight:800;background:#fff;color:var(--muted);cursor:pointer;box-shadow:0 2px 8px #29205b0c}.pill.active{background:var(--ink);color:white}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.subject{border:2px solid transparent;text-align:left;background:#fff;padding:18px;border-radius:20px;cursor:pointer;min-height:145px;transition:.18s;box-shadow:0 5px 18px #29205b08}.subject:hover,.subject.selected{transform:translateY(-3px);border-color:var(--purple)}.emoji{font-size:1.8rem}.subject h3{margin:12px 0 4px;font-size:1rem}.subject p{margin:0;color:var(--muted);font-size:.8rem}
+.panel{background:#fff;border-radius:22px;padding:22px;margin-top:20px;box-shadow:0 5px 18px #29205b08}.lesson-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.lesson{display:flex;align-items:center;gap:12px;background:#faf9ff;border-radius:15px;padding:13px;border:1px solid #efedff}.lesson .num{background:#eeeaff;color:var(--purple);font-weight:900;border-radius:11px;padding:10px}.lesson strong{display:block;font-size:.9rem}.lesson small{color:var(--muted)}
+button.primary{border:0;background:var(--purple);color:#fff;border-radius:13px;padding:12px 17px;font-weight:800;cursor:pointer}button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.progress-wrap{background:#ecebfa;border-radius:20px;height:10px;overflow:hidden;margin-top:9px}.progress{height:100%;width:0;background:linear-gradient(90deg,var(--mint),#6557d9);transition:width .3s}
+.quiz{display:none}.quiz.show{display:block}.answer{display:block;width:100%;text-align:left;border:1px solid #e7e4fa;background:#fff;border-radius:13px;padding:12px;margin:8px 0;cursor:pointer;color:var(--ink)}.answer.correct{border-color:#35ad87;background:#eafff6}.answer.wrong{border-color:#e66b8b;background:#fff0f4}.feedback{font-weight:800;min-height:25px;margin:10px 0}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:22px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.lesson-list{grid-template-columns:1fr}.hero{padding:24px}.hero:after{right:-15px;font-size:120px}}
+</style>
+</head>
+<body>
+<header><div class="logo">study<span>circle.</span></div><div class="tag">YOUR LEARNING SPACE ✨</div></header>
+<main>
+<section class="hero"><div class="eyebrow">Small lessons · Big progress</div><h1>Make learning<br>your superpower.</h1><p>Explore Humanities, practise a little every day, and collect progress as you go. Your StudyCircle starts here.</p></section>
+<div class="section-head"><h2>Choose your class</h2><small id="classHint">Select a class to explore</small></div>
+<div class="classes"><button class="pill active" data-class="11">Class 11</button><button class="pill" data-class="12">Class 12</button></div>
+<div class="section-head"><h2>Pick a subject</h2><small>Four starting subjects</small></div>
+<div class="grid" id="subjects">
+<button class="subject selected" data-subject="Psychology"><span class="emoji">🧠</span><h3>Psychology</h3><p>Understand the mind</p></button>
+<button class="subject" data-subject="Political Science"><span class="emoji">🏛️</span><h3>Political Science</h3><p>Explore power & ideas</p></button>
+<button class="subject" data-subject="Sociology"><span class="emoji">🫶</span><h3>Sociology</h3><p>Understand society</p></button>
+<button class="subject" data-subject="Economics"><span class="emoji">📈</span><h3>Economics</h3><p>Explore choices & resources</p></button>
+</div>
+<section class="panel" id="learning">
+<div class="section-head" style="margin:0 0 14px"><h2 id="lessonTitle">Class 11 · Psychology</h2><small>Starter demo</small></div>
+<div class="lesson-list" id="lessons"></div>
+<div style="margin-top:18px"><div style="display:flex;justify-content:space-between;gap:10px"><strong>✨ Your demo progress</strong><span id="progressText">0 / 1 completed</span></div><div class="progress-wrap"><div class="progress" id="progressBar"></div></div></div>
+<div class="quiz show" id="quiz" style="margin-top:20px"><div class="eyebrow" style="color:var(--purple)">Quick check · 1 question</div><h3 id="question">Which statement best describes psychology?</h3><div id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><button class="primary" id="reset" type="button">Try again</button></div>
+</section>
+</main>
+<footer>StudyCircle is an independent student project prototype. Lesson examples are introductory and should be checked against the current CBSE syllabus.</footer>
+<script>
+const data={
+11:{
+"Psychology":{lesson:"What is Psychology?",detail:"Behaviour and mental processes",q:"Which statement best describes psychology?",a:["The scientific study of behaviour and mental processes","The study of planets and stars","The study of ancient languages"],correct:0,why:"Psychology studies behaviour as well as mental processes such as thinking, memory and emotion."},
+"Political Science":{lesson:"Constitution: a starting point",detail:"Rules and principles of a country",q:"What is a constitution mainly meant to do?",a:["Set out fundamental rules for governing a country","List every citizen's daily schedule","Replace all laws with traditions"],correct:0,why:"A constitution establishes the framework, powers and principles of government."},
+"Sociology":{lesson:"Understanding society",detail:"Groups, institutions and relationships",q:"Sociology is primarily the study of…",a:["Society and social relationships","Chemical reactions","The human digestive system"],correct:0,why:"Sociology examines social life, institutions, groups and relationships."},
+"Economics":{lesson:"The basic economic problem",detail:"Scarcity and choice",q:"Why do people have to make economic choices?",a:["Resources are limited while wants can be many","Everything is available without limits","Choices never involve trade-offs"],correct:0,why:"Scarcity means resources are limited, so people make choices about their use."}},
+12:{
+"Psychology":{lesson:"Individual differences",detail:"How and why people differ",q:"Individual differences refer to…",a:["Variations among people in characteristics and behaviour","Everyone having identical abilities","Only differences in height"],correct:0,why:"People differ in abilities, personality, interests and many other characteristics."},
+"Political Science":{lesson:"The idea of globalisation",detail:"Connections across countries",q:"Globalisation broadly refers to…",a:["Growing connections and interdependence across countries","Countries having no contact","Only local village administration"],correct:0,why:"Globalisation involves increasing flows and connections across national borders."},
+"Sociology":{lesson:"Social change",detail:"How societies transform over time",q:"Social change means…",a:["Changes in social structures and relationships over time","A person's daily mood only","A change in the weather"],correct:0,why:"Social change concerns transformations in social institutions, structures and relationships."},
+"Economics":{lesson:"National income",detail:"Measuring economic activity",q:"GDP is a measure of…",a:["The value of final goods and services produced within a country in a period","The number of people in a country","A country's total rainfall"],correct:0,why:"GDP measures the value of final goods and services produced within a country's borders during a given period."}}
+};
+let currentClass="11",currentSubject="Psychology",done=false;
+const $=id=>document.getElementById(id);
+function render(){
+ const d=data[currentClass][currentSubject];
+ $("lessonTitle").textContent=`Class ${currentClass} · ${currentSubject}`;
+ $("lessons").innerHTML=`<div class="lesson"><span class="num">01</span><div><strong>${d.lesson}</strong><small>${d.detail}</small></div></div><div class="lesson"><span class="num">✦</span><div><strong>Learn the key idea</strong><small>Short explanation and example</small></div></div>`;
+ $("question").textContent=d.q;$("answers").innerHTML="";
+ d.a.forEach((a,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=a;b.onclick=()=>choose(i);$("answers").appendChild(b)});
+ $("feedback").textContent="";done=false;updateProgress();
+}
+function choose(i){
+ if(done)return;const d=data[currentClass][currentSubject];
+ [...$("answers").children].forEach((b,j)=>{b.disabled=true;if(j===d.correct)b.classList.add("correct");else if(j===i)b.classList.add("wrong")});
+ $("feedback").textContent=i===d.correct?"Correct! +10 demo points ✨":`Not quite. ${d.why}`;
+ done=true;updateProgress();
+}
+function updateProgress(){$("progressText").textContent=done?"1 / 1 completed":"0 / 1 completed";$("progressBar").style.width=done?"100%":"0%"}
+document.querySelectorAll("[data-class]").forEach(b=>b.onclick=()=>{currentClass=b.dataset.class;document.querySelectorAll("[data-class]").forEach(x=>x.classList.toggle("active",x===b));$("classHint").textContent=`Exploring Class ${currentClass}`;render()});
+document.querySelectorAll("[data-subject]").forEach(b=>b.onclick=()=>{currentSubject=b.dataset.subject;document.querySelectorAll("[data-subject]").forEach(x=>x.classList.toggle("selected",x===b));render()});
+$("reset").onclick=render;render();
+</script>
+</body>
+</html>
